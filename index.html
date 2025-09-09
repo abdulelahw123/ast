@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medgulf App Support Task Master</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <h1><i class="fas fa-tasks"></i> Medgulf App Support Task Master</h1>
+                <p>Ticket Follow-up Management System</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="main-app" style="display: none;">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1><i class="fas fa-tasks"></i> Medgulf App Support Task Master</h1>
+                <div class="user-info">
+                    <span id="currentUser"></span>
+                    <button id="logoutBtn" class="logout-btn">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="dashboard">
+                <i class="fas fa-dashboard"></i> Dashboard
+            </button>
+            <button class="nav-tab" data-tab="my-tasks">
+                <i class="fas fa-user"></i> My Assigned Tasks
+            </button>
+            <button class="nav-tab" data-tab="tasks">
+                <i class="fas fa-list"></i> All Tickets
+            </button>
+            <button class="nav-tab" data-tab="add-task">
+                <i class="fas fa-plus"></i> Add Ticket Follow-up
+            </button>
+        </nav>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalTasks">0</h3>
+                        <p>Total Tasks</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon pending">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="pendingWithDevTasks">0</h3>
+                        <p>Pending with Dev</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon resolved">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="resolvedTasks">0</h3>
+                        <p>Resolved</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon closed">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="closedTasks">0</h3>
+                        <p>Closed</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="recent-tasks">
+                <h2>My Pending Tasks</h2>
+                <div id="myPendingTasksList" class="task-list">
+                    <!-- User's pending tasks will be populated here -->
+                </div>
+            </div>
+            
+            <div class="recent-tasks">
+                <h2>Recent Tasks</h2>
+                <div id="recentTasksList" class="task-list">
+                    <!-- Recent tasks will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- My Assigned Tasks Tab -->
+        <div id="my-tasks" class="tab-content">
+            <div class="tasks-header">
+                <h2>My Assigned Tasks</h2>
+                <div class="filter-controls">
+                    <div class="search-container">
+                        <input type="text" id="myTasksSearchInput" placeholder="Search my tasks..." class="search-input">
+                        <i class="fas fa-search search-icon"></i>
+                    </div>
+                    <select id="myTasksStatusFilter">
+                        <option value="all">All Status</option>
+                        <option value="pending-with-dev">Pending with Dev</option>
+                        <option value="resolved">Resolved</option>
+                        <option value="closed">Closed</option>
+                    </select>
+                </div>
+            </div>
+            <div id="myTasksList" class="task-list">
+                <!-- User's assigned tasks will be populated here -->
+            </div>
+        </div>
+
+        <!-- Tasks Tab -->
+        <div id="tasks" class="tab-content">
+            <div class="tasks-header">
+                <h2>All Tickets</h2>
+                <div class="filter-controls">
+                    <div class="search-container">
+                        <input type="text" id="searchInput" placeholder="Search tickets..." class="search-input">
+                        <i class="fas fa-search search-icon"></i>
+                    </div>
+                    <select id="statusFilter">
+                        <option value="all">All Status</option>
+                        <option value="pending-with-dev">Pending with Dev</option>
+                        <option value="resolved">Resolved</option>
+                        <option value="closed">Closed</option>
+                    </select>
+                    <select id="assigneeFilter">
+                        <option value="all">All Assignees</option>
+                        <option value="admin1">Admin1</option>
+                        <option value="rana">Rana</option>
+                        <option value="saleh">Saleh</option>
+                        <option value="samiah">Samiah</option>
+                    </select>
+                </div>
+            </div>
+            <div id="tasksList" class="task-list">
+                <!-- Tasks will be populated here -->
+            </div>
+        </div>
+
+        <!-- Add Task Tab -->
+        <div id="add-task" class="tab-content">
+            <div class="add-task-form">
+                <h2>Add Ticket Follow-up</h2>
+                <form id="taskForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="taskTitle">Ticket Title/Subject *</label>
+                            <input type="text" id="taskTitle" placeholder="e.g., User login issue - Ticket #12345" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="taskPriority">Priority</label>
+                            <select id="taskPriority">
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                                <option value="urgent">Urgent</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="taskDescription">Ticket Description/Notes</label>
+                        <textarea id="taskDescription" rows="4" placeholder="Describe the ticket issue and any relevant details..."></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="taskAssignee">Assign To</label>
+                            <select id="taskAssignee">
+                                <option value="admin1">Admin1</option>
+                                <option value="rana">Rana</option>
+                                <option value="saleh">Saleh</option>
+                                <option value="samiah">Samiah</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="taskDueDate">Follow-up Date</label>
+                            <input type="date" id="taskDueDate">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" id="devPersonGroup" style="display: none;">
+                        <label for="devPerson">With Which Developer?</label>
+                        <input type="text" id="devPerson" placeholder="write dev name">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Create Follow-up</button>
+                        <button type="reset" class="btn-secondary">Clear</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Task Modal -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTaskTitle">Task Details</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="task-details">
+                    <div class="detail-row">
+                        <label>Status:</label>
+                        <select id="modalTaskStatus">
+                            <option value="pending-with-dev">Pending with Dev</option>
+                            <option value="resolved">Resolved</option>
+                            <option value="closed">Closed</option>
+                        </select>
+                    </div>
+                    <div class="detail-row" id="modalDevPersonRow" style="display: none;">
+                        <label>With Developer:</label>
+                        <input type="text" id="modalDevPerson" placeholder="Developer name">
+                    </div>
+                    <div class="detail-row">
+                        <label>Priority:</label>
+                        <span id="modalTaskPriority"></span>
+                    </div>
+                    <div class="detail-row">
+                        <label>Assigned To:</label>
+                        <span id="modalTaskAssignee"></span>
+                    </div>
+                    <div class="detail-row">
+                        <label>Due Date:</label>
+                        <span id="modalTaskDueDate"></span>
+                    </div>
+                    <div class="detail-row">
+                        <label>Created:</label>
+                        <span id="modalTaskCreated"></span>
+                    </div>
+                    <div class="detail-row full-width">
+                        <label>Description:</label>
+                        <p id="modalTaskDescription"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="saveTaskBtn" class="btn-primary">Save Changes</button>
+                <button id="deleteTaskBtn" class="btn-danger">Delete Task</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
